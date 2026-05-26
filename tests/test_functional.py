@@ -6,7 +6,7 @@ def test_settlement_due_between_tanants_and_apartment():
     manager = Manager(Parameters())
 
     settlement: ApartmentSettlement = manager.get_settlement('apart-polanka', 2025, 1)
-    
+
     tenants_settlements: list[TenantSettlement] = manager.create_tenants_settlements(settlement)
     assert len(tenants_settlements) == 3
 
@@ -25,7 +25,7 @@ def test_debtors_calculation():
 
 def test_tax_calculation():
     manager = Manager(Parameters())
-    
+
     tax = manager.calculate_tax(2025, 1, 0.085)
     assert tax == 638 # 0.085 * 7500.0
 
@@ -34,7 +34,7 @@ def test_tax_calculation():
 
 def test_deposits_calculation():
     manager = Manager(Parameters())
-    
+
     deposit_balance = manager.check_deposits()
     assert deposit_balance == -8700.0 # no deposit in transfers
 
@@ -52,7 +52,7 @@ def test_deposits_calculation():
 
 def test_annual_balance_calculation():
     manager = Manager(Parameters())
-    
+
     annual_balance = manager.get_annual_balance(2025)
     assert annual_balance == 6490.0 # 7500.0 in transfers minus 910.0 in bills
 
@@ -79,7 +79,7 @@ def test_annual_balance_calculation():
 
 def test_apartment_has_any_bills():
     manager = Manager(Parameters())
-    
+
     has_bills = manager.has_any_bills('apart-polanka', 2025, 1)
     assert has_bills == True
 
@@ -145,3 +145,7 @@ def test_transfer_valid_with_tenant_agreement():
     is_valid = manager.check_transfers_tenant()
     assert is_valid == False
 
+def test_load_additional_data():
+    manager = Manager(Parameters())
+    manager.load_additional_data()
+    assert isinstance(manager.apartment_events, list)

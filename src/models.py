@@ -5,6 +5,7 @@ import json
 
 
 class Parameters(BaseModel):
+    """Parametry"""
     apartments_json_path: str = 'data/apartments.json'
     tenants_json_path: str = 'data/tenants.json'
     transfers_json_path: str = 'data/transfers.json'
@@ -16,11 +17,13 @@ class Parameters(BaseModel):
     max_refund_pln: float = 2500.0
 
 class Room(BaseModel):
+    """Pokój"""
     name: str
     area_m2: float
 
 
 class Apartment(BaseModel):
+    """Klasa apartamentów"""
     key: str
     name: str
     location: str
@@ -35,8 +38,9 @@ class Apartment(BaseModel):
         assert isinstance(data, dict), "Expected a dictionary of apartments"
         return {key: Apartment(**apartment) for key, apartment in data.items()}
 
-    
+
 class Tenant(BaseModel):
+    """Wynajmujacy"""
     name: str
     apartment: str
     room: str
@@ -52,9 +56,10 @@ class Tenant(BaseModel):
             data = json.load(file)
         assert isinstance(data, dict), "Expected a dictionary of tenants"
         return {key: Tenant(**tenant) for key, tenant in data.items()}
-    
+
 
 class TenantBlacklistEntry(BaseModel):
+    """Czarna lista"""
     tenant: str
     reason: str
 
@@ -68,6 +73,7 @@ class TenantBlacklistEntry(BaseModel):
 
 
 class Transfer(BaseModel):
+    """Przelewy"""
     amount_pln: float
     date: str
     settlement_year: int | None
@@ -85,6 +91,7 @@ class Transfer(BaseModel):
 
 
 class Bill(BaseModel):
+    """Rachunki"""
     amount_pln: float
     date_due: str
     apartment: str
@@ -102,6 +109,7 @@ class Bill(BaseModel):
 
 
 class ApartmentSettlement(BaseModel):
+    """Zameldowanie"""
     key: str
     apartment: str
     month: int
@@ -112,6 +120,7 @@ class ApartmentSettlement(BaseModel):
 
 
 class TenantSettlement(BaseModel):
+    """Klasa wynajmującego"""
     tenant: str
     apartment_settlement: str
     month: int
@@ -122,6 +131,7 @@ class TenantSettlement(BaseModel):
 
 
 class ApartmentEvent(BaseModel):
+    """Klasa apartamentów"""
     date: str
     apartment: str
     amount_pln: float | None = None
